@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-canary
+  namespace: demo
+spec:
+  type: ClusterIP
+  selector:
+    app: mkapp
+    version: v2
+  ports:
+  - port: 80
+    targetPort: 8080
